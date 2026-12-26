@@ -7,9 +7,13 @@ Standard library only; deterministic.
 import os
 
 LINE = (
-    "Sorry, I have to go: my phone is at 12%, which in battery years "
-    "means it has already written its will and named the charger executor."
+    "I have to go — my phone is at 12%, which in battery years means "
+    "it has written its will and named the charger executor."
 )
+
+# The brief asks for exactly one line: guard it so an edit cannot
+# silently turn the entry into two.
+assert "\n" not in LINE and LINE.strip() == LINE
 
 
 def main() -> None:
